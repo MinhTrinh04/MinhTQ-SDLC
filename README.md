@@ -167,7 +167,6 @@ Phần lớn lệnh nhận yêu cầu theo một trong ba cách:
 | `/fix-feature` | Sửa bug nhanh: viết test tái hiện (phải fail), sửa tối thiểu, rồi verify. Không có cổng duyệt | `/fix-feature --jira BUG-9` · `/fix-feature <mô tả bug + cách tái hiện>` |
 | `/scaffold` | Dựng tính năng/API mới: đề xuất 2-3 hướng, bạn chọn, rồi sinh BE endpoint, FE service call và types khớp nhau | `/scaffold <mô tả tính năng>` |
 | `/optimize` | Tối ưu hiệu năng/cấu trúc: đo trước, đề xuất 2-3 cách (bạn chọn), làm, đo lại và giữ hoặc hoàn tác theo kết quả | `/optimize <đối tượng cần tối ưu>` |
-| `/playwright-test` | Viết (hoặc dùng lại) test Playwright cho một luồng UI, chạy và sửa đến khi pass | `/playwright-test <mô tả luồng>` |
 | `/migration-safe` | Viết migration (up + down), chạy thử trên DB shadow/staging (**không bao giờ production**), kiểm tra dữ liệu, rollback và xác nhận schema về đúng như cũ | `/migration-safe <mô tả thay đổi schema>` |
 | `/pr` | Sinh mô tả PR (What / Why / How to test) từ git diff thật, chờ bạn duyệt rồi đăng bằng `gh` | `/pr` (so với `main`) · `/pr <nhánh-gốc>` · `/pr --batch --target <nhánh>` |
 | `/jira-sync` | Đọc ticket để tạo checklist, hoặc đăng bình luận tiến độ (và chuyển "In Review", không bao giờ "Done") | `/jira-sync --read <ID>` · `/jira-sync --update <ID> --pr <url>` |

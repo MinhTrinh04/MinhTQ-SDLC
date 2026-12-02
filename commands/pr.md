@@ -8,7 +8,7 @@ Arguments: `$ARGUMENTS` — either:
 - OPTIONAL, a single base branch name; defaults to `main` if omitted (single-repo mode, unchanged — see Orchestration below).
 - `--batch --target <branch>` — batch mode: process every git worktree in this repo against `<branch>`, sequentially (see Batch Orchestration below). `<branch>` is REQUIRED in this form — if `--batch` is passed without `--target <branch>`, say so plainly and STOP, do not guess a target.
 
-This command does **not** use the `--jira`/`--file`/bare-text input adapter used by `/flow`, `/fix-feature`, `/optimize`, `/playwright-test` — it reads from git itself, not an external requirement/spec/bug report. Do not accept or attempt to parse `--jira`/`--file` flags here even if passed by habit — treat any argument as a candidate base-branch name only, or "no argument" (→ `main`). The only other recognized flags are `--batch`/`--target <branch>` (batch mode, see below); any other flag-looking argument is still treated as a literal (probably wrong) base-branch name, same as before.
+This command does **not** use the `--jira`/`--file`/bare-text input adapter used by `/flow`, `/fix-feature`, `/optimize` — it reads from git itself, not an external requirement/spec/bug report. Do not accept or attempt to parse `--jira`/`--file` flags here even if passed by habit — treat any argument as a candidate base-branch name only, or "no argument" (→ `main`). The only other recognized flags are `--batch`/`--target <branch>` (batch mode, see below); any other flag-looking argument is still treated as a literal (probably wrong) base-branch name, same as before.
 
 ## Orchestration
 

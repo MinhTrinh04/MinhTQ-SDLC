@@ -32,7 +32,7 @@ Môi trường mục tiêu: **Windows 10/11**, Windows PowerShell 5.1, VS Code v
 ```
 agents/                 planner, reviewer, verifier (subagent dùng chung)
 commands/               slash command: flow, flow-batch, fix-feature, scaffold, optimize,
-                        playwright-test, migration-safe, pr, jira-sync, loop-engineer, notify
+                        migration-safe, pr, jira-sync, loop-engineer, notify
 skills/                 flow-brainstorm, flow-plan, flow-execute
 hooks/
   notify.ps1            bộ điều phối hook thông báo

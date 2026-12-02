@@ -20,9 +20,9 @@ No other input form is supported — do not guess the source from the argument's
 1. Parse `$ARGUMENTS` for exactly one of the three input forms above, plus the optional `--auto-approve` flag. Build the normalized requirement block: `{source, content, origin_link}`.
 2. Invoke the `flow-brainstorm` skill with that block. If `--auto-approve` was passed, also pass `auto_approve: true`.
 3. **If `--auto-approve` was NOT passed:** wait for explicit human approval of the design — `flow-brainstorm` itself asks this via `AskUserQuestion` with concrete options (Approve/Request changes/Reject), never a bare prose question. Do not proceed on an ambiguous or implied yes.
-   **If `--auto-approve` was passed:** `flow-brainstorm` commits the spec itself (or, for Bounded/Spike, has no file to commit) and returns — no live wait.
+   **If `--auto-approve` was passed:** `flow-brainstorm` writes the spec (left uncommitted for the final feature commit; or, for Bounded/Spike, has no file to write) and returns — no live wait.
 4. Invoke the `flow-plan` skill with the approved design. If `--auto-approve` was passed, also pass `auto_approve: true`.
-5. **If `--auto-approve` was NOT passed:** wait for explicit human approval of the plan the same way. **If `--auto-approve` was passed:** `flow-plan` commits the plan itself and returns — no live wait.
+5. **If `--auto-approve` was NOT passed:** wait for explicit human approval of the plan the same way. **If `--auto-approve` was passed:** `flow-plan` writes the plan (left uncommitted for the final feature commit) and returns — no live wait.
 6. Execute:
    - **Without `--auto-approve`:** invoke the `flow-execute` skill directly with the approved plan's file path, inline in this session (unchanged from prior behavior).
    - **With `--auto-approve`:** dispatch execution via the `Agent` tool with `isolation: "worktree"`, backgrounded by default (same prompt shape as `/delegate` dispatch, for this one feature/ticket). Report the worktree path and branch name immediately, then continue — do not block this session waiting for it.
@@ -30,7 +30,7 @@ No other input form is supported — do not guess the source from the argument's
 
 ## Auto-approve mode (`--auto-approve`)
 
-- Removes both approval gates (design, plan) — `flow-brainstorm`/`flow-plan` write and commit their files unattended instead of stopping for a human click.
+- Removes both approval gates (design, plan) — `flow-brainstorm`/`flow-plan` write their files unattended instead of stopping for a human click (left uncommitted until `flow-execute`'s single feature-level commit).
 - Never suppresses `flow-brainstorm`'s Step 4 genuine clarifying questions or `flow-plan`'s Step 5 self-review — those still run; only the final approve/reject stop is skipped.
 - Moves execution off the main thread into an isolated git worktree (mirrors `/delegate`), instead of running inline — so a run started with `--auto-approve` never blocks the chat waiting on `flow-execute`.
 - Never skips `flow-execute`'s own verify (≤3 retry rounds) or mandatory `reviewer` — those are unchanged; `--auto-approve` only removes the two human gates before execution starts.

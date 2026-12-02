@@ -21,18 +21,18 @@ Optionally, the caller may also pass an `auto_approve: true` instruction (e.g. f
    Before saving, check whether `docs/flow/plans/<feature>-plan.md` already exists for this feature/command (glob `docs/flow/plans/*<feature-slug>*plan.md` — match by feature/command name, not by date).
    - If it already exists: append this plan as a new section at the end of that SAME file — `### Task N: <short title> (added YYYY-MM-DD)`, continuing the task numbering from where the file left off (never restart numbering, never duplicate an existing Task N). Do not create a new file, do not put the date in the filename. If that existing file is in English (predates this rule), still append the new section in Vietnamese — do not translate the rest of the file.
    - If it does not exist yet: create `docs/flow/plans/<feature>-plan.md` (no date in the filename — the date lives in each Task's heading if it matters later). This is the only case that creates a new file.
-   - **Do not commit yet** — writing the file is a local, uncommitted change at this point. Commit only happens in Step 6, after approval.
+   - **Do not commit** — keep the plan file as a local, uncommitted change so it is included in `flow-execute`'s single feature-level commit.
 5. Self-review: check every requirement from the approved design has a task, check no unfinished stand-in content slipped in, check type/signature names are consistent task-to-task. Fix inline.
-6. The plan file is on disk but **not yet committed**.
+6. The plan file is on disk (uncommitted).
    - **If `auto_approve` was NOT set:** report the plan's path and a short summary (task count + one-line title per task — not the full body; the file is the reading surface). **STOP and ask via `AskUserQuestion`.** Present the gate as an explicit choice, e.g.:
-     - "Approve — commit and proceed to flow-execute" (recommended)
+     - "Approve — proceed to flow-execute" (recommended)
      - "Request changes — describe what to adjust" (free text via the tool's built-in Other option)
      - "Reject — stop here"
      Never end the turn on a plain prose question expecting free-text "ok".
-     - **"Approve":** only now run `git add`/`git commit` for the plan file. Then let `flow-execute` run.
-     - **"Request changes":** revise the file content in place (still uncommitted — no commit exists yet to amend), re-print it, ask again. Repeat until Approve or Reject.
+     - **"Approve":** leave the plan file uncommitted on disk and let `flow-execute` run.
+     - **"Request changes":** revise the file content in place (still uncommitted), re-print it, ask again. Repeat until Approve or Reject.
      - **"Reject":** stop here. Leave the file on disk, uncommitted — do not delete it (the human may still want to see the draft) and do not commit it under any circumstance.
-   - **If `auto_approve` was set:** skip `AskUserQuestion` entirely. `git add`/`git commit` the plan file immediately. Print one line — `Auto-approved (--auto-approve): plan committed at <path> (N tasks).` — and return control to the caller.
+   - **If `auto_approve` was set:** skip `AskUserQuestion` entirely. Leave the plan file uncommitted on disk. Print one line — `Auto-approved (--auto-approve): plan written at <path> (N tasks, uncommitted, included in feature commit).` — and return control to the caller.
 
 ## Quiet delegation (whenever you dispatch `planner`)
 
@@ -45,7 +45,7 @@ Optionally, the caller may also pass an `auto_approve: true` instruction (e.g. f
 - Never execute anything from the plan yourself — you only write it.
 - Never accept the `planner` subagent's draft verbatim if it contains unfinished stand-in content or vague steps — tighten it before saving.
 - The approval gate in Step 6 uses `AskUserQuestion` with concrete options — never a bare prose question expecting free-text reply.
-- Never commit the plan file before "Approve" is selected, unless `auto_approve` was set — write it, present it, ask, only then commit. A "Request changes" or "Reject" response must never result in a commit.
+- Never commit the plan file from `flow-plan` — keep it uncommitted on disk so it is committed once with the feature at the end of `flow-execute`.
 - Never write new plan doc content in English — Vietnamese prose with English technical jargon where natural, for any file created from this point forward. Never retroactively translate an existing English plan file when appending a new section to it.
 - Never print the full plan doc content into chat — a short summary (task titles) + file path pointer only; the file is the reading surface, not the chat transcript.
 - Never let `auto_approve` skip Step 5's self-review or let unfinished stand-in content through — it only removes the Step 6 approval gate.
